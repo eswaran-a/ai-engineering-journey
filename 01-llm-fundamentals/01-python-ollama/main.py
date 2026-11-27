@@ -24,7 +24,7 @@ def send_request(messages):
     )
 
     try:
-        with urllib.request.urlopen(request) as response:
+        with urllib.request.urlopen(request, timeout=120) as response:
             result = json.loads(response.read().decode("utf-8"))
 
         return result["message"]["content"]
@@ -32,11 +32,8 @@ def send_request(messages):
     except urllib.error.HTTPError as e:
         print(f"HTTP Error: {e.reason}")
     except urllib.error.URLError as e:
-        reason_text = str(e.reason).lower()
-        print(reason_text)
-        if "no connection could be made" in reason_text:
-            print(f"Unable to connect to Ollama.")
-            print(f"Please make sure Ollama is running and try again.")
+        print(f"Unable to connect to Ollama.")
+        print(f"Please make sure Ollama is running and try again.")
     except Exception as e:
         print(f"An unexpected error occurred ({type(e).__name__}): {e}")
     
@@ -47,6 +44,10 @@ def main():
     while True:
         user_input = get_user_input()
 
+        if not user_input:
+            print("Please enter a question.")
+            continue
+
         if user_input.lower() == "/bye":
             break
 
@@ -54,9 +55,10 @@ def main():
 
         llm_response = send_request(messages)
 
-        print("LLM Response:")
-        print(llm_response)
-        messages.append({"role": "assistant", "content": llm_response})
+        if llm_response is not None:
+            print("LLM Response:")
+            print(llm_response)
+            messages.append({"role": "assistant", "content": llm_response})
         
 
 
