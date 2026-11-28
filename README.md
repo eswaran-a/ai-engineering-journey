@@ -48,5 +48,8 @@ Coming soon!
 
 ## Progress
 
-Currently working on Phase 0:
-Development Environment Setup.
+## Completed Exercises
+
+| Exercise | Topic | Technologies | Status |
+|---|---|---|---|
+| 01 | Python Integration with Ollama | Python, Ollama, HTTP | Completed |

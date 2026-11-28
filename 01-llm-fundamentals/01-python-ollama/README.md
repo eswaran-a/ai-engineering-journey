@@ -313,6 +313,12 @@ The following experiments were conducted:
 5. Stopping Ollama and testing connection error handling.
 6. Observing synchronous request and response behaviour.
 
+### Application Execution
+
+![Conversation Example](assets/screenshots/conversation-example.png)
+
+![Error Handling Example](assets/screenshots/error-handling.png)
+
 ## 9. Engineering Observations
 
 ### Model and Runtime Separation
@@ -345,21 +351,174 @@ Model selection must consider available hardware and application requirements.
 
 ## 10. Limitations and Future Improvements
 
-The current implementation is intentionally simple and focuses on understanding API communication.
+The current implementation focuses on understanding the fundamentals of communicating with a locally hosted LLM through HTTP APIs.
 
-Potential improvements include:
+Although the application supports basic conversational interactions, several limitations exist that need to be addressed when evolving it into a production-ready application.
 
-- Introduce asynchronous HTTP communication.
-- Implement streaming responses.
-- Add request timeouts.
+### 10.1 In-memory Conversation History
+
+**Current Implementation:**
+
+Conversation history is maintained using a Python list in application memory.
+
+**Limitations:**
+
+- Conversation history is lost when the application terminates.
+- Conversations cannot be restored after restarting the application.
+- There is no persistent storage mechanism.
+- Conversation history grows with every interaction.
+
+**Future Improvements:**
+
+- Introduce persistent conversation storage using PostgreSQL.
+- Implement conversation identifiers.
+- Support retrieving previous conversations.
+- Introduce conversation history management and context-window limits.
+
+### 10.2 Synchronous API Communication
+
+**Current Implementation:**
+
+The application uses synchronous HTTP communication through Python's `urllib` library.
+
+**Limitations:**
+
+- The application waits until Ollama completes inference.
+- Other operations cannot proceed within the same synchronous execution flow while waiting for the response.
+- Handling multiple concurrent users would require additional architectural considerations.
+
+**Future Improvements:**
+
+- Explore asynchronous programming using `async` and `await`.
+- Introduce asynchronous HTTP clients.
+- Explore concurrent request handling.
+- Implement streaming responses for progressive output generation.
+
+### 10.3 No Explicit Request Timeout
+
+**Current Implementation:**
+
+The application communicates with Ollama through HTTP requests.
+
+**Limitations:**
+
+- Without an explicit timeout, requests may wait longer than intended.
+- An unresponsive inference service can affect application responsiveness.
+
+**Future Improvements:**
+
+- Configure appropriate connection and response timeouts.
+- Introduce timeout-specific exception handling.
+- Implement controlled retries where appropriate.
+
+### 10.4 Basic Error Handling
+
+**Current Implementation:**
+
+The application handles connection failures when Ollama is unavailable.
+
+**Limitations:**
+
+- Error handling is limited to basic connection failures.
+- There is no dedicated retry mechanism.
+- HTTP errors and model inference errors are not handled through a comprehensive error-handling strategy.
+
+**Future Improvements:**
+
+- Introduce structured exception handling.
+- Handle HTTP status errors.
 - Implement retry mechanisms with exponential backoff.
-- Separate configuration from application logic.
+- Add meaningful application-level error messages.
 - Introduce structured logging.
-- Add unit tests.
-- Build a FastAPI backend around the LLM service.
-- Introduce conversation persistence.
 
-These improvements will be explored as we progress through the backend engineering and AI system design tracks.
+### 10.5 No Conversation Persistence or Multi-user Support
+
+**Current Implementation:**
+
+The application runs as a single-user terminal-based application.
+
+**Limitations:**
+
+- No user authentication.
+- No separation of conversations between users.
+- No conversation ownership or access control.
+- No support for multiple independent user sessions.
+
+**Future Improvements:**
+
+- Introduce a FastAPI backend.
+- Implement user authentication and authorization.
+- Introduce session and conversation management.
+- Store conversations in a database.
+- Implement appropriate access controls.
+
+### 10.6 No Context Window Management
+
+**Current Implementation:**
+
+The application sends the complete conversation history with every subsequent request.
+
+**Limitations:**
+
+- Conversation history continuously increases.
+- Large conversations consume more tokens.
+- Long conversations can eventually exceed the model's context window.
+- Increasing context length can increase computational and memory requirements.
+
+**Future Improvements:**
+
+- Introduce conversation history limits.
+- Explore sliding-window context management.
+- Implement conversation summarization.
+- Explore context compaction strategies.
+
+### 10.7 Local Model Resource Constraints
+
+**Current Implementation:**
+
+The application uses a locally hosted Qwen 3.5 4B model through Ollama.
+
+**Limitations:**
+
+- Model inference consumes local system memory.
+- Response generation speed depends on available hardware.
+- Larger models may exceed available memory.
+- Model capabilities and response quality vary.
+
+**Future Improvements:**
+
+- Experiment with different model sizes.
+- Compare quantized models.
+- Measure inference latency and memory consumption.
+- Explore model routing and cloud-based inference when necessary.
+
+### 10.8 No Automated Testing
+
+**Current Implementation:**
+
+The application has been tested through manual execution and experimentation.
+
+**Limitations:**
+
+- There are no automated unit tests.
+- Behaviour changes may introduce regressions.
+- Error-handling scenarios are not automatically validated.
+
+**Future Improvements:**
+
+- Introduce Pytest.
+- Write unit tests for individual functions.
+- Mock Ollama API responses.
+- Test connection failures and HTTP errors.
+- Introduce integration tests.
+
+### Summary
+
+The current implementation intentionally prioritizes understanding the fundamentals of LLM integration over production-level complexity.
+
+These limitations provide opportunities to introduce additional engineering concepts throughout the learning journey.
+
+Rather than implementing everything immediately, each improvement will be addressed when its corresponding concept is covered in the curriculum.
 
 ## 11. Key Takeaways
 
