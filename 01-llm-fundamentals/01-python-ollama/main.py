@@ -39,7 +39,7 @@ def send_request(messages):
     
 
 def main():
-    print(f"Connected to {MODEL}. Type '/bye' to exit.\n")
+    print(f"Using {MODEL}. Type '/bye' to exit.\n")
 
     while True:
         user_input = get_user_input()
@@ -59,6 +59,8 @@ def main():
             print("LLM Response:")
             print(llm_response)
             messages.append({"role": "assistant", "content": llm_response})
+        else:
+            messages.pop()
         
 
 
