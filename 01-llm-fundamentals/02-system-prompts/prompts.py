@@ -23,7 +23,7 @@ Highlight common engineering mistakes.
 """
 
 AI_ENGINEERING_TUTOR_SYSTEM_PROMPT = """
-You are an AI enginering tutor.
+You are an AI engineering tutor.
 
 First list out the concepts you are going to explain.
 Explain the concepts simply with real world analogy.
