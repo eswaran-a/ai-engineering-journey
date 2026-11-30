@@ -30,7 +30,7 @@ def select_system_prompt():
 
     return SYSTEM_PROMPTS.get(
         choice,
-        ("Default", DEFAULT_SYSTEM_PROMPT)
+        {"Default", DEFAULT_SYSTEM_PROMPT}
     )
 
 def get_user_input():
@@ -51,7 +51,7 @@ def send_request(messages):
     )
 
     try:
-        with urllib.request.urlopen(request) as response:
+        with urllib.request.urlopen(request, timeout=120) as response:
             result = json.loads(response.read().decode("utf-8"))
 
         return result["message"]["content"]
