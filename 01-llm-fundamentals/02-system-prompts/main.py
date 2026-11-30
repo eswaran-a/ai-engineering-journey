@@ -13,10 +13,10 @@ OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3.5:4b"
 
 SYSTEM_PROMPTS = {
-    "1": {"Default": DEFAULT_SYSTEM_PROMPT},
-    "2": {"Beginner Tutor": BEGINNER_SYSTEM_PROMPT },
-    "3": {"Senior Engineer": SENIOR_ENGINEER_SYSTEM_PROMPT },
-    "4": {"AI Tutor": AI_ENGINEERING_TUTOR_SYSTEM_PROMPT }
+    "1": ("Default Assistant", DEFAULT_SYSTEM_PROMPT),
+    "2": ("Beginner Python Tutor", BEGINNER_SYSTEM_PROMPT),
+    "3": ("Senior Python Engineer", SENIOR_ENGINEER_SYSTEM_PROMPT),
+    "4": ("AI Engineering Tutor", AI_ENGINEERING_TUTOR_SYSTEM_PROMPT)
 }
 
 def select_system_prompt():
@@ -30,7 +30,7 @@ def select_system_prompt():
 
     return SYSTEM_PROMPTS.get(
         choice,
-        {"Default", DEFAULT_SYSTEM_PROMPT}
+        ("Default", DEFAULT_SYSTEM_PROMPT)
     )
 
 def get_user_input():
@@ -68,7 +68,7 @@ def send_request(messages):
 def main():
     print(f"Using {MODEL}. Type '/bye' to exit.\n")
 
-    (name, system_prompt), =  select_system_prompt().items()
+    name, system_prompt =  select_system_prompt()
 
     messages = [
         {
