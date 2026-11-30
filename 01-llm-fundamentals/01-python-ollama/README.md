@@ -319,6 +319,42 @@ The following experiments were conducted:
 
 ![Error Handling Example](assets/screenshots/error-handling.png)
 
+![System Prompting Example](assets/screenshots/system-prompt-experiment.png)
+
+## System Prompt Comparison
+
+### Experiment Objective
+
+Understand how different system prompts influence the response style, technical depth, explanation structure and practical relevance of an LLM.
+
+**Model:** Qwen 3.5 4B  
+**Runtime:** Ollama
+
+### Observations
+
+| Question | Default Assistant | Beginner Python Tutor | Senior Python Engineer |
+|---|---|---|---|
+| What is a Python decorator? | Explained decorators, syntax, usage, implementation, use cases and advanced examples. Included a recap and benefits. | Explained concepts theoretically first, followed by basic examples, reasons for using decorators and practical tips. | Provided comprehensive technical explanations, basic and advanced examples, common patterns, engineering mistakes, when to use and when not to use decorators. |
+| What is the difference between a list and a tuple in Python? | Explained differences, purposes and use cases with simple examples. | Used real-world analogies, simple examples and practical guidance on when to use each. | Explained technical differences, use cases, trade-offs and common engineering mistakes. |
+| Explain how Python handles memory management. | Explained memory management techniques in simple terms with examples. | Used real-world analogies and practical examples, followed by best practices and key takeaways. | Explained memory management techniques in detail, including examples and production use cases. |
+
+### Key Observations
+
+1. **Default Assistant:** Provides balanced explanations with a mixture of theory, examples and practical information.
+2. **Beginner Python Tutor:** Prioritizes simplicity, analogies and progressive explanations to make concepts easier to understand.
+3. **Senior Python Engineer:** Provides greater technical depth, discusses trade-offs and emphasizes engineering practices.
+
+### Conclusion
+
+System prompts significantly influence how an LLM structures and presents its responses.
+
+The same model can adapt its explanation style, technical depth and presentation based on the instructions provided.
+
+However, system prompts do not change the model's trained weights or automatically increase its underlying knowledge.
+
+The experiment demonstrates how system prompts can be used to tailor an LLM for different audiences and application requirements.
+
+
 ## 9. Engineering Observations
 
 ### Model and Runtime Separation

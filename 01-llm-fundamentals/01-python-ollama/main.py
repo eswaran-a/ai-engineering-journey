@@ -2,9 +2,36 @@ import json
 import urllib.request
 import urllib.error
 
+from prompts import (
+    DEFAULT_SYSTEM_PROMPT,
+    BEGINNER_SYSTEM_PROMPT,
+    SENIOR_ENGINEER_SYSTEM_PROMPT,
+    AI_ENGINEERING_TUTOR_SYSTEM_PROMPT
+)
+
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3.5:4b"
-messages = []
+
+SYSTEM_PROMPTS = {
+    "1": {"Default": DEFAULT_SYSTEM_PROMPT},
+    "2": {"Beginner Tutor": BEGINNER_SYSTEM_PROMPT },
+    "3": {"Senior Engineer": SENIOR_ENGINEER_SYSTEM_PROMPT },
+    "4": {"AI Tutor": AI_ENGINEERING_TUTOR_SYSTEM_PROMPT }
+}
+
+def select_system_prompt():
+    print("\nSelect Assistant Personality:")
+    print("1. Default Assistant")
+    print("2. Beginner Python Tutor")
+    print("3. Senior Python Engineer")
+    print("4. AI Engineering Tutor")
+
+    choice = input("Choose an option: ").strip()
+
+    return SYSTEM_PROMPTS.get(
+        choice,
+        ("Default", DEFAULT_SYSTEM_PROMPT)
+    )
 
 def get_user_input():
     return input("You: ").strip()
@@ -24,7 +51,7 @@ def send_request(messages):
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urllib.request.urlopen(request) as response:
             result = json.loads(response.read().decode("utf-8"))
 
         return result["message"]["content"]
@@ -40,6 +67,17 @@ def send_request(messages):
 
 def main():
     print(f"Using {MODEL}. Type '/bye' to exit.\n")
+
+    (name, system_prompt), =  select_system_prompt().items()
+
+    messages = [
+        {
+            "role": "system",
+            "content": system_prompt
+        }
+    ]
+
+    print(f"\nSelected assistant: {name}")
 
     while True:
         user_input = get_user_input()
