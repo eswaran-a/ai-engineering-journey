@@ -49,8 +49,6 @@ Tested two mathematical problems using both approaches.
 
 ![Chain of Thought](assets/screenshots/chain-of-thought.png)
 
-Replace the image filenames with your actual screenshot filenames.
-
 ## Key Learnings
 
 - CoT encourages the model to break complex problems into smaller steps.
