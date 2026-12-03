@@ -1,0 +1,5 @@
+# No external dependencies.
+# Uses Python standard library:
+# - json
+# - urllib.request
+# - urllib.error
