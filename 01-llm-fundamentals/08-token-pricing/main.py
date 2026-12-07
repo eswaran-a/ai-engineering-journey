@@ -1,8 +1,6 @@
 from openai import OpenAI
 from pricing import calculate_request_cost, calculate_monthly_cost, calculate_cost_per_1000_requests
 
-client = OpenAI()
-
 INPUT_PRICE = 0.10
 OUTPUT_PRICE = 0.50
 MODEL = "gpt-6-luna"
@@ -43,7 +41,7 @@ def run_openai_experiment():
     print("Output tokens:", output_tokens)
     print("Total tokens:", usage.total_tokens)
 
-    print("\nActual API Cost:")
+    print("\nESTIMATED COST USING CONFIGURED RATES:")
     print(f"Input cost: ${cost['input_cost']:.8f}")
     print(f"Output cost: ${cost['output_cost']:.8f}")
     print(f"Total cost: ${cost['total_cost']:.8f}")
